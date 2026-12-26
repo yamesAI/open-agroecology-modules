@@ -1,42 +1,41 @@
-# Mandatory Safety & Food-Hygiene Rules (`SAFETY.md`)
+# Mandatory Safety, Food-Hygiene & Field Rules (`SAFETY.md` — Modules 1–6)
 
-> **Disclaimer:** `open-agroecology-modules` provides open-source educational plans, firmware, and simulations (**NOT** UL, CE, FCC, USDA NOP, FDA, or carbon-credit certified). You assume full responsibility for safe construction, food hygiene, and fire prevention.
-
----
-
-## 1. 12 V Solar & Battery Electrical Safety (All Modules)
-
-- **🔴 Mandatory 10 A Fuse on RED (+) Wire:** Install a **10 A inline blade fuse** within **15 cm (6 inches)** of the battery positive (`+`) terminal. Even a 12 V battery can melt thin wires and start a fire if shorted!
-- **🔴 Low-Voltage DC Only (12 V):** Never connect household wall AC power (`120 V / 230 V`) to the MOSFET boards, pumps, or enclosure. Stay strictly on **12 V DC solar/battery** power.
-- **🟡 Flyback Diode Protection:** Always install a `1N5408` diode across every 12 V pump, solenoid valve, or blower motor (**silver stripe facing `+12 V`**) so voltage spikes do not destroy the \$5 controller.
-- **🟢 Keep Water Out of Electronics:** Mount the IP65 box with all cable glands pointing **downward** and add a U-shaped drip loop to every cable before it enters the box.
+> **Disclaimer:** `open-agroecology-modules` provides free MIT educational hardware plans, firmware, and simulators (**NOT** UL, CE, FCC, USDA NOP, IEC 60335-2-76, or carbon-credit certified). You assume full responsibility for safe construction, electrical isolation, food hygiene, and fire prevention.
 
 ---
 
-## 2. Module 1 — Solar Dryer Food & Seed Safety (Aflatoxin & Mold Guard)
-
-- **⚠️ Aflatoxin Danger (Grains, Maize, Peanuts, Cacao, Coffee):** Incomplete drying or sealing warm/damp crops in plastic bags breeds *Aspergillus* mold, which produces invisible, heat-stable **aflatoxins** (liver carcinogen).
-  - Never seal dried crops while still warm; let them cool in dry air first.
-  - Confirm dryness with a pinch/snap test or a cheap grain moisture meter (**< 12% moisture for grains/coffee; < 8% for cacao/nuts/seeds**) before airtight storage.
-- **🟢 Food-Safe Cabinet Materials Only:** Use **untreated wood**, food-grade stainless steel mesh trays, and clean glass/UV greenhouse plastic. **NEVER** use pressure-treated lumber, painted scrap wood, galvanized zinc mesh (leaches with acidic fruits like tomatoes/mangoes), or `MB` (methyl-bromide) pallets! Look only for `HT` (heat-treated) stamps.
-- **🟢 Seed Viability Ceiling:** Keep heirloom saving seeds **≤ 38 °C (100 °F)**; temperatures above 43 °C rapidly destroy germination.
+## 1. Shared 12 V Solar & Battery Safety (All 6 Modules)
+- **🔴 Mandatory 10 A Fuse on RED (+) Wire:** Place a **10 A inline blade fuse** within **15 cm** of the battery positive (`+`) terminal before closing any circuit.
+- **🔴 Strictly 12 V DC Off-Grid:** Never wire `120 V / 230 V` mains AC into these enclosures or MOSFET boards.
+- **🟡 Flyback Diode Protection:** Wire a `1N5408` diode across every 12 V fan, pump, solenoid, blower, or siren (**silver stripe facing `+12 V`**).
+- **🟢 Bottom Cable Glands & Drip Loops:** Enter IP65 boxes ONLY from the bottom with downward U-shaped drip loops.
 
 ---
 
-## 3. Module 2 — Agroforestry Nursery Mist Safety
+## 2. Module 1 (Solar Dryer) — Aflatoxin & Food-Safe Materials
+- **⚠️ Aflatoxin Prevention:** Never seal warm or damp grains/coffee/cacao/peanuts in airtight bags. Cool first and confirm safe dry moisture (`< 12%` grains/coffee, `< 8%` cacao/nuts/seeds) to prevent carcinogenic *Aspergillus* aflatoxin mold.
+- **🟢 Untreated Food-Safe Materials Only:** Use untreated wood (`HT` heat-treated pallets only — NEVER `MB` chemical pallets, pressure-treated lumber, or galvanized zinc mesh with acidic fruit).
+- **🟢 Seed Germination Cap:** Keep saving seeds `≤ 38 °C`.
 
-- **🟢 Clean Water Source Only:** Use rainwater filtered through a **120-mesh strainer** (or Kit 05 UV-treated rainwater). Untreated pond/sewage water aerosolized as fine mist can carry *Legionella* bacteria — avoid breathing dense mist directly.
-- **🟢 Never Run Pump Dry:** Always mount a float switch or check reservoir water before continuous operation; dry-running diaphragm pumps overheats seals.
-- **🟡 Pressure Relief:** Keep mist tubing rated ≥ 120 PSI and never point nozzles toward electrical boxes.
+## 3. Module 2 (Tree Nursery Mist) — Clean Water & Pump Guard
+- **🟢 Clean Filtered Water Only:** Filter rainwater through a **120-mesh strainer** (or Kit 05 UV-C water). Never mist sewage/stagnant pond water (*Legionella* aerosol hazard).
+- **🟢 Normally-Closed Valve & Float Switch:** Always use an NC solenoid + tank level switch so empty tanks never burn out the pump and power loss never floods saplings.
+
+## 4. Module 3 (Compost ASP & Biochar Kiln) — Fire & CO Safety
+- **🔴 Compost Spontaneous Combustion:** Our firmware triggers `100%` cooling at `68 °C` and alarm at `72 °C`. If a large pile ever exceeds `75 °C`, wet and spread it immediately.
+- **🔴 Biochar Kiln Outdoor & Carbon Monoxide (CO) Rule:** Run Kon-Tiki kilns **strictly outdoors ≥ 10 m clear** of buildings, trees, and dry grass with a **200 L water quench drum / hose ready BEFORE lighting**. Never breathe smoke or run indoors (lethal CO). Keep electronics `≥ 1.5 m` from the hot cone and wait 48 hours after bottom-up quenching (`< 60 °C`) before storing char near structures.
 
 ---
 
-## 4. Module 3 — Compost & Kon-Tiki Biochar Kiln Safety
+## 5. Module 4 (Open FluxBox Soil CO₂ Lab) — Calibration & Honesty
+- **🟢 Honest Scientific Boundaries:** Open FluxBox measures **relative biological soil respiration** ($\mu\text{mol}\,\text{m}^{-2}\,\text{s}^{-1}$) and **single-ring infiltration (`mm/hr`)** for farmer self-benchmarking (`"verified": false`). It is **NOT** a certified carbon-credit registry MRV audit.
+- **🟢 Zero-Drift Check:** Let the NDIR CO₂ sensor run in clean outdoor air (`~420 ppm`) for 3 minutes before each plot session; never submerge the sensor lid in water.
 
-- **🔴 Compost Pathogen-Kill Honesty:** Logging **≥ 55 °C (131 °F) for 72+ hours** is a strong thermophilic indicator (modeled after USDA NOP PFRP rules), **not** an official laboratory or organic-certifier audit. Never use raw carnivore/human waste in food-crop compost without certified sanitation protocols.
-- **🔴 Spontaneous Combustion Guard:** Large dry compost piles exceeding **75–80 °C** can smolder and ignite! Our firmware triggers an **OVER-TEMP ALARM** at `70 °C` and forces cooling aeration — if a pile ever exceeds `75 °C`, wet and spread it immediately.
-- **🔴 Biochar Kiln Fire, Burn & Carbon Monoxide (CO) Safety:**
-  - Operate Kon-Tiki / flame-curtain biochar kilns **strictly outdoors**, at least **10 m (33 ft)** from buildings, dry brush, overhanging trees, and fuel, on bare mineral soil, with a **water hose / 200 L quench drum** ready BEFORE lighting.
-  - **NEVER** breathe kiln smoke or run any pyrolysis kiln indoors (lethal **carbon monoxide** risk).
-  - Keep the plastic electronics box at least **1.5 m away** from the hot steel kiln wall (only the stainless braided K-type probe touches the outer kiln clamp).
-  - Quench biochar thoroughly from the bottom up until zero steam/red embers remain; never store freshly quenched biochar indoors for 48 hours (re-ignition risk).
+## 6. Module 5 (Silvopasture Fence & Trough Guardian) — High-Voltage Isolation 🔴
+- **🔴 NEVER BUILD A DIY ELECTRIC FENCE SHOCK ENERGIZER:** High-voltage livestock energizers are strictly safety-regulated (`IEC 60335-2-76` pulse duration & energy limits to prevent fatal electrocution). Always buy a **certified commercial solar energizer** and use Module 5 strictly as a **non-contact capacitive/inductive pulse monitor**!
+- **🔴 Galvanic Isolation Required:** Never wire the fence conductor directly to an ESP32/Pico 2 pin. Clip the insulated pickup sleeve **over the insulated lead-out cable** (or maintain `≥ 10 mm` air-gap dielectric separation) behind a `10 MΩ` high-voltage resistor + `3.3 V` TVS diode clamp + optocoupler, and turn the commercial energizer **OFF** before clipping or servicing!
+- **🟢 Livestock Welfare:** Never rely solely on remote alerts — physically check herd water troughs regularly during extreme heatwaves.
+
+## 7. Module 6 (Zero-Pesticide Pheromone IPM Trap) — Pollinator Protection
+- **🟢 Target-Specific Lures Only:** Use species-specific insect pheromones (e.g., Fall Armyworm, Codling Moth, Fruit Fly) and avoid bright UV bug-zapper lights that kill beneficial moths, lacewings, and pollinators.
+- **🟢 Biological Control First:** When daily pest count crosses the Economic Action Threshold, deploy **biological controls** (*Bacillus thuringiensis*, *Trichogramma* wasps, neem/kaolin clay, hand-picking) at dusk after honeybees return to hives.

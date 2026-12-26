@@ -1,76 +1,54 @@
-# Open Agroecology & Regenerative Farming Modules (`open-agroecology-modules`)
+# Open Agroecology & Regenerative Farming Modules (`open-agroecology-modules` v1.1.0)
 
-**Three high-demand, zero-subscription off-grid farming modules running on ONE \$5 `ESP32` / `Raspberry Pi Pico 2` brain + 12 V solar power bus.**
+**Six high-demand, zero-subscription off-grid farming modules (7 operating modes) running on ONE \$5 `ESP32` / `Raspberry Pi Pico 2` brain + 12 V solar power bus.**
 
-Built specifically for the **top 3 underserved bottlenecks** identified in our 2026 Demand-vs-Supply audit (where commercial gear costs **\$450–\$4,000+** and GitHub has 0–7 beginner-ready repos):
+Built directly from our 2026 Demand-vs-Supply audit targeting the **biggest unmet hardware bottlenecks** in regenerative farming, permaculture, agroforestry, and agroecology (replacing **\$450–\$25,000** commercial equipment):
 
 | Module | What It Solves | Commercial Equivalent | Open BOM Add-On | UN SDGs |
 | :--- | :--- | :--- | :--- | :--- |
-| **Module 1: Solar Crop, Coffee, Cacao & Seed Dehydrator** | Stops **30–50% post-harvest & aflatoxin loss**; prevents overheating (>38–42 °C kills heirloom seed germination) and night dew re-wetting via automated servo damper + dual SHT40 humidity balance | \$600–\$3,500+ | ~\$48–\$85 (electronics + fans + local wood/poly cabinet) | SDG 2, 7, 12, 1 |
-| **Module 2: Agroforestry & Syntropic Tree Nursery Mist / VPD Controller** | Fixes the **60–70% quality tree-seedling shortage**; fires precision 5–15 s cooling mist bursts driven by **Vapor Pressure Deficit (VPD)** + light + artificial leaf wetness, with 14-day outplanting hardening | \$450–\$2,200+ | ~\$55–\$95 (12 V diaphragm pump + nozzles + SHT40 + BH1750) | SDG 15, 13, 2, 6 |
-| **Module 3: Thermophilic Compost (ASP / Johnson-Su) & Biochar Kiln Controller** | Eliminates manual pile turning with solar ASP blower control; logs **USDA-style ≥55 °C (131 °F) pathogen-kill hours** while capping <68 °C to protect beneficial fungi; tracks **Kon-Tiki biochar kiln** 450–650 °C pyrolysis + quench | \$800–\$4,000+ | ~\$52–\$90 (1 m stainless DS18B20 + 12 V blower + K-type MAX6675) | SDG 13, 15, 12, 2 |
+| **1. Solar Crop, Coffee, Cacao & Seed Dehydrator** | Stops **30–50% post-harvest & aflatoxin loss**; protects heirloom seed germination (`≤ 38 °C`) & locks out night dew via servo damper | \$600–\$3,500+ | ~\$48–\$85 | SDG 2, 7, 12, 1 |
+| **2. Agroforestry & Syntropic Tree Nursery Mist (VPD)** | Closes the **60–70% tree-seedling shortage**; fires daytime VPD-driven 5–15 s mist bursts with 14-day outplanting hardening | \$450–\$2,200+ | ~\$55–\$95 | SDG 15, 13, 2, 6 |
+| **3. Thermophilic Compost (ASP) & Kon-Tiki Biochar Kiln** | Solar blower replaces manual turning & logs **≥ 55 °C pathogen-kill hours**; K-type probe tracks **450–650 °C** biochar pyrolysis & quench | \$800–\$4,000+ | ~\$52–\$90 | SDG 13, 15, 12, 2 |
+| **4. Open FluxBox Soil CO₂ Respiration & Infiltration Lab** | Portable 200 mm PVC NDIR CO₂ chamber (`SCD41`/`MH-Z19B`) + single-ring water infiltration timer (peer-reviewed $R^2 = 0.98\text{–}0.99$ relative agreement) | \$15,000–\$25,000 (LI-COR) | ~\$78–\$125 | SDG 15, 13, 2, 17 |
+| **5. Silvopasture Fence-Fault, Trough & Paddock Guardian** | Non-contact HV pulse sniffer (for *existing* certified energizers) + ultrasonic water-trough monitor + LoRa alert + 30–60 d paddock rest counter | \$400–\$1,500 + cell fees | ~\$45–\$80 | SDG 15, 13, 2, 6 |
+| **6. Zero-Pesticide Solar Pheromone IPM Camera Trap** | Dawn/dusk `ESP32-S3-CAM` sticky-card capture + Growing Degree Days (GDD) pest threshold alerts to time biological controls (*Bt*, wasps, neem) | \$850–\$1,000 + SaaS | ~\$55–\$85 | SDG 15, 2, 3 |
 
-> **Honest Open-Source Notice:** These are free, MIT-licensed educational and experimental hardware plans, firmware, and physics simulators (**NOT certified** under USDA NOP inspection, UL, CE, FCC, or commercial food-safety/carbon-credit standards). Always test seed germination, verify dried-crop moisture before sealed storage, keep children/flammables clear of biochar kilns, and treat all modeled SDG telemetry as **`"verified": false`**.
-
----
-
-## Start Here (No Engineering Background Required!)
-
-- **Live Interactive 3-Module Simulator Lab:** `https://open-agroecology-modules.yamesai.workers.dev/`
-- **Complete Beginner Quick-Start (Zero Jargon):** [START-HERE.md](START-HERE.md)
-- **Printable EN / ES / FR "Show This to the Shopkeeper" Cards:** [SHOPPING-GUIDE.md](SHOPPING-GUIDE.md)
-- **Mandatory Safety Rules (12 V Solar, Food Hygiene, Biochar Fire & CO):** [SAFETY.md](SAFETY.md)
-- **Step-by-Step Build & Wiring Guide:** [BUILD-GUIDE.md](BUILD-GUIDE.md) · [docs/WIRING.md](docs/WIRING.md)
-- **Telemetry & UN SDG Impact Schema (`sdg-impact-v1`):** [docs/TELEMETRY.md](docs/TELEMETRY.md) · [docs/SDG-IMPACT.md](docs/SDG-IMPACT.md)
-- **15-Column Circularity Bill of Materials:** [BOM.csv](BOM.csv)
-- **Unified Ecosystem Hub (1-Click Browser Firmware Flasher):** `https://open-alternative-energy.yamesai.workers.dev/`
+> **Honest Open-Source Notice:** Free, MIT-licensed educational hardware plans, firmware, and physics simulators (**NOT certified** under UL, CE, FCC, USDA NOP, IEC 60335-2-76, or carbon-credit registries). Module 5 monitors *existing certified* electric fence energizers only—never build a DIY shock generator. All modeled SDG & soil-carbon metrics are strictly marked **`"verified": false`**.
 
 ---
 
-## Visual Beginner Posters
+## Quick Links
 
-| 3 Modules on One \$5 Brain | Step-by-Step Safe Wiring & Setup |
+- **Live 6-Module Interactive Simulator Lab:** `https://open-agroecology-modules.yamesai.workers.dev/`
+- **Beginner Quick-Start (Zero Jargon):** [START-HERE.md](START-HERE.md)
+- **Printable `EN / ES / FR` Shopkeeper Cards (All 6 Modules):** [SHOPPING-GUIDE.md](SHOPPING-GUIDE.md)
+- **Mandatory Safety Rules:** [SAFETY.md](SAFETY.md)
+- **Step-by-Step Build & Wiring Guides:** [BUILD-GUIDE.md](BUILD-GUIDE.md) · [docs/WIRING.md](docs/WIRING.md)
+- **Telemetry (`$AEM,1`) & Honest UN SDG Methodology:** [docs/TELEMETRY.md](docs/TELEMETRY.md) · [docs/SDG-IMPACT.md](docs/SDG-IMPACT.md)
+- **15-Column Circularity BOM (`21 items`):** [BOM.csv](BOM.csv)
+- **Unified Ecosystem Hub (1-Click WebSerial Flasher):** `https://open-alternative-energy.yamesai.workers.dev/#flasher`
+
+---
+
+## Verified 16:9 IKEA/iFixit Beginner Posters
+
+| Modules 1–3 Overview (Dryer, Nursery, Compost/Biochar) | Modules 1–3 Safe 12 V Setup |
 | :---: | :---: |
-| ![Open Agroecology Modules Overview](docs/images/agro-3-modules-overview.jpg) | ![Open Agroecology Step-by-Step Build Guide](docs/images/agro-step-by-step-guide.jpg) |
+| ![Modules 1-3 Overview](docs/images/agro-3-modules-overview.jpg) | ![Modules 1-3 Safe Setup](docs/images/agro-step-by-step-guide.jpg) |
+
+| Modules 4–6 Overview (FluxBox, Silvopasture, IPM Trap) | Modules 4–6 Safe Field Setup |
+| :---: | :---: |
+| ![Modules 4-6 Overview](docs/images/agro-modules-4-5-6-overview.jpg) | ![Modules 4-6 Safe Setup](docs/images/agro-modules-4-5-6-safety-steps.jpg) |
 
 ---
 
-## Repository Layout
-
-```text
-open-agroecology-modules/
-├── BOM.csv                  # 15-column circularity BOM (shared core + Modules 1, 2 & 3)
-├── START-HERE.md            # Zero-jargon 10-minute first win + skill badges + photo check
-├── SHOPPING-GUIDE.md        # Printable EN / ES / FR "Show This to the Shopkeeper" cards
-├── SAFETY.md                # Food safety/aflatoxin, 12 V fuse, nursery pressure, biochar fire/CO
-├── BUILD-GUIDE.md           # iFixit-style modular build steps for all 3 modules
-├── docs/
-│   ├── WIRING.md            # Shared pinout + per-module wiring + MOSFET flyback protection
-│   ├── TELEMETRY.md         # $AEM,1 CSV telemetry spec + sdg-impact-v1 mapping
-│   ├── SDG-IMPACT.md        # Honest SDG 2, 6, 7, 12, 13, 15 equations (verified: false)
-│   └── images/              # Polarity-verified 16:9 IKEA/iFixit posters + OG social card
-├── cad/
-│   └── agro_mounts.scad     # Parametric OpenSCAD: IP65 rail, SHT40 radiation shield, leaf-pad clip, probe cap
-├── firmware/                # Shared C++11 core (agro_core) + Unity native tests + ESP32/Pico 2
-├── dashboard/               # Python $AEM,1 CSV logger + sdg-impact-v1 JSON exporter + pytest suite
-└── sim/                     # Interactive 3-Module Regenerative Physics Lab (Vite + TS + live SVGs)
-```
-
----
-
-## Quick Verification (Developers)
+## Developer Quick Verification
 
 ```bash
-# 1. Native C++11 firmware unit tests (all 3 modules + fail-safe guards)
-cd firmware && pio test -e native
-
-# 2. Python telemetry parser & SDG-impact exporter tests
-PYTHONPATH=dashboard pytest dashboard
-
-# 3. Interactive 3-Module Web Simulator physics tests & build
-cd sim && npm install && npm test && npm run build
+cd firmware && pio test -e native      # 10 C++11 Unity tests across all 6 modules
+PYTHONPATH=dashboard pytest dashboard  # Python $AEM,1 & sdg-impact-v1 tests
+cd sim && npm ci && npm test && npm run build  # 7 Node physics tests + Vite build
 ```
 
 ## License
-
-MIT — free to build, adapt, teach, localize, and sell hardware kits forever.
+MIT — free to build, teach, localize, modify, and manufacture forever.

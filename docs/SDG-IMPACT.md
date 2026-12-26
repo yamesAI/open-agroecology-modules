@@ -1,26 +1,12 @@
-# UN Sustainable Development Goals & Circularity Impact (`docs/SDG-IMPACT.md`)
+# UN Sustainable Development Goals & Circularity Impact (`docs/SDG-IMPACT.md` — Modules 1–6)
 
-> **Verification Honesty Rule:** All calculated numbers emitted by firmware, Python tools, and the web simulator are **modeled engineering estimates** (`"verified": false` in `sdg-impact-v1`). They are NOT certified carbon credits, USDA NOP inspections, or laboratory food-safety certifications.
+> **Verification Honesty Rule:** All modeled metrics across all 6 modules are **unverified engineering estimates (`"verified": false`)** for farmer learning and cooperative benchmarking — NOT certified carbon credits, USDA NOP inspections, or laboratory food-safety certifications.
 
----
-
-## 1. SDG Alignment Matrix
-
-| UN SDG | Target | Module Contribution | Modeled Indicator (`sdg-impact-v1`) |
+| Module | UN SDGs | Modeled Indicator (`sdg-impact-v1`) | Transparent Conservative Basis (`verified: false`) |
 | :--- | :--- | :--- | :--- |
-| **SDG 2 — Zero Hunger** | `2.3`, `2.4` | Module 1 preserves **30–50% of smallholder harvests** & keeps heirloom seed germination intact (`≤ 38 °C`); Module 3 builds chemical-free living compost fertility | `crop_mass_preserved_kg`, `compost_batch_kg` |
-| **SDG 12 — Responsible Consumption & Production** | `12.3`, `12.5` | Cuts post-harvest mold/aflatoxin spoilage and upcycles woody farm/orchard pruning waste into biochar & fungal compost | `post_harvest_loss_avoided_kg`, `biomass_upcycled_kg` |
-| **SDG 15 — Life on Land** | `15.1`, `15.2`, `15.3` | Module 2 unlocks local agroforestry, food-forest, and silvopasture tree seedling supply (closing the **60–70% nursery deficit**) | `seedlings_hardened_count`, `soil_organic_amendment_kg` |
-| **SDG 13 — Climate Action** | `13.1`, `13.2` | Replaces diesel crop dryers and open-field crop-residue burning; aerobic ASP compost avoids anaerobic methane (`CH4`); Kon-Tiki biochar locks recalcitrant carbon | `modeled_co2e_avoided_kg` (`verified: false`) |
-| **SDG 6 — Clean Water** | `6.4` | VPD-driven 5–15 s mist bursts cut nursery irrigation water use by **50–75%** vs. overhead sprinklers | `nursery_water_saved_l` |
-| **SDG 7 — Clean Energy** | `7.1`, `7.2` | 100% off-grid 12 V solar power across all 3 modules | `solar_wh_used` |
-
----
-
-## 2. Transparent Modeled Equations (`verified: false`)
-
-- **Module 1 (Crop Preservation):** `post_harvest_loss_avoided_kg = fresh_batch_kg × 0.30` (conservative baseline vs. FAO 30–50% open-sun drying spoilage range).
-- **Module 2 (Nursery Water & Trees):** `seedlings_propagated = bench_m2 × 180` rooted cuttings/cycle; `water_saved_l` compares precision mist pulse volume vs. conventional 15 min/day overhead spray.
-- **Module 3 (Compost & Biochar):**
-  - Aerobic ASP compost methane-avoidance estimate: `0.18 kg CO2e / kg wet organic waste` diverted from anaerobic dump/pile (conservative IPCC Tier 1 proxy).
-  - Kon-Tiki biochar stable-carbon proxy: `char_kg × 0.72 (C fraction) × 0.75 (recalcitrance) × 3.667 (CO2/C) ≈ 1.98 kg CO2e / kg dry biochar` — **strictly tagged `"verified": false`** until lab H:Corg analysis!
+| **1. Solar Crop & Seed Dryer** | SDG 2, 7, 12, 1 | `sdg2_harvest_saved_kg` | `fresh_batch_kg × 0.30` conservative spoilage avoidance vs. FAO 30–50% open-sun drying loss |
+| **2. Tree Nursery VPD Mist** | SDG 15, 13, 2, 6 | `sdg6_nursery_water_saved_pct`, `sdg15_tree_saplings_per_cycle` | `0.2 mm` VPD pulse volume vs. `4.5 L/m²/day` overhead sprinkler baseline; `180` rooted cuttings/m²/cycle |
+| **3. Compost ASP & Biochar** | SDG 13, 15, 12, 2 | `sdg13_compost_ch4_avoided_kg_co2e`, `sdg13_biochar_carbon_proxy_kg_co2e` | `0.18 kg CO₂e/kg` wet waste aerobic diversion; `1.98 kg CO₂e/kg` dry Kon-Tiki biochar proxy (unverified until H:Corg lab test) |
+| **4. Open FluxBox Soil Lab** | SDG 15, 13, 2, 17 | `sdg15_soil_respiration_umol_m2_s`, `sdg15_infiltration_mm_hr` | Ideal-gas linear CO₂ accumulation slope + single-ring infiltration rate (tracks soil biology & flood resilience over seasons) |
+| **5. Silvopasture Guardian** | SDG 15, 13, 2, 6 | `sdg15_pasture_recovery_factor`, `sdg15_trees_protected_count` | Strip/rotational grazing 30–60 d rest improves forage productivity & protects newly planted silvopasture trees |
+| **6. Pheromone IPM Trap** | SDG 15, 2, 3 | `sdg15_synthetic_sprays_avoided` | Early pest-threshold detection replaces calendar synthetic insecticide sprays with timed biological controls (*Bt*, wasps, neem) |

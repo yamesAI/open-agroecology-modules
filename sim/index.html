@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Open Agroecology Modules — Solar Crop Dryer, Tree Nursery Mist &amp; Compost/Biochar Lab</title>
-  <meta name="description" content="Free MIT open-source off-grid simulator for 3 regenerative farming & agroforestry modules on one $5 ESP32/Pico 2 brain: Solar Crop/Seed Dehydrator, Tree Nursery VPD Mist Controller, and Compost ASP / Biochar Kiln Monitor." />
+  <title>Open Agroecology Modules (v1.1.0) — 6 Regenerative Farming &amp; Agroforestry Tools on One $5 Brain</title>
+  <meta name="description" content="Free MIT open-source off-grid simulator for 6 regenerative farming & agroforestry modules on one $5 ESP32/Pico 2 brain: Solar Crop Dryer, Tree Nursery VPD Mist, Compost/Biochar, Open FluxBox Soil CO2, Silvopasture Fence/Trough Guardian, and Zero-Pesticide Pheromone IPM Trap." />
   <link rel="canonical" href="https://open-agroecology-modules.yamesai.workers.dev/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Open Agroecology Modules — 3 Regenerative Farm Tools on One $5 Brain" />
-  <meta property="og:description" content="Simulate off-grid Solar Crop Drying, Agroforestry Tree Nursery VPD Misting, and Thermophilic Compost / Biochar Pyrolysis before you build." />
+  <meta property="og:title" content="Open Agroecology Modules — 6 Regenerative Farm Tools on One $5 Brain" />
+  <meta property="og:description" content="Simulate Solar Drying, Tree Nursery Mist, Compost/Biochar, Soil CO2 Flux, Silvopasture Grazing, and Zero-Pesticide IPM before you build." />
   <meta property="og:image" content="https://open-agroecology-modules.yamesai.workers.dev/images/og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://open-agroecology-modules.yamesai.workers.dev/images/og-card.jpg" />
@@ -16,7 +16,8 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Open Agroecology Modules Interactive Simulator Lab",
+    "name": "Open Agroecology Modules Interactive 6-in-1 Simulator Lab",
+    "softwareVersion": "1.1.0",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
     "license": "https://opensource.org/licenses/MIT",
@@ -33,34 +34,37 @@
       <nav class="top-nav" aria-label="Ecosystem">
         <a href="https://open-alternative-energy.yamesai.workers.dev/">← All Kits Hub</a>
         <a href="https://open-alternative-energy.yamesai.workers.dev/#flasher">⚡ 1-Click Flasher</a>
-        <a href="https://github.com/yamesAI/open-agroecology-modules">GitHub Repo &amp; BOM</a>
+        <a href="https://github.com/yamesAI/open-agroecology-modules">GitHub Repo &amp; BOM (21 items)</a>
         <a href="https://github.com/yamesAI/open-agroecology-modules/blob/main/SHOPPING-GUIDE.md">Shopkeeper Cards (EN/ES/FR)</a>
       </nav>
-      <span class="hero-kicker">MIT Open Hardware · 3 High-Demand Modules · 1 Shared $5 Brain</span>
+      <span class="hero-kicker">MIT Open Hardware · v1.1.0 · 6 High-Demand Modules · 1 Shared $5 Brain</span>
       <h1>Open Agroecology &amp; Regenerative Farming Lab</h1>
       <p class="hero-sub">
-        Simulate three zero-subscription off-grid farming modules built for the biggest real-world gaps in regenerative agriculture &amp; agroforestry:
-        <strong>Solar Crop &amp; Seed Dehydrator</strong>, <strong>Tree Nursery VPD Mist Controller</strong>, and <strong>ASP Compost &amp; Kon-Tiki Biochar Monitor</strong>.
+        Simulate six zero-subscription off-grid farming modules covering the full regenerative loop:
+        <strong>Solar Crop Drying</strong>, <strong>Tree Nursery Mist</strong>, <strong>Compost &amp; Biochar</strong>, <strong>Soil CO₂ Flux</strong>, <strong>Silvopasture Guardian</strong>, and <strong>Zero-Pesticide IPM</strong>.
       </p>
       <div class="honesty-banner" role="note">
-        <strong>Honest Open-Source Notice:</strong> Educational plans &amp; modeled physics only (<code>verified: false</code> — NOT USDA NOP, UL, CE, or carbon-credit certified). Always verify crop dryness to prevent mold/aflatoxin and run biochar kilns strictly outdoors ≥ 10 m from combustibles.
+        <strong>Honest Open-Source Notice:</strong> Educational plans &amp; modeled physics only (<code>verified: false</code> — NOT USDA NOP, UL, CE, IEC 60335-2-76, or carbon-credit certified). Module 5 monitors <em>existing certified</em> electric fences non-contact only—never build DIY shock energizers.
       </div>
     </div>
   </header>
 
   <main id="main-lab" tabindex="-1" class="shell">
-    <section class="tabs" aria-label="Agroecology Module Simulators">
+    <section class="tabs" aria-label="6 Agroecology Module Simulators">
       <div class="tablist" role="tablist" aria-label="Choose a regenerative farming module">
-        <button type="button" role="tab" id="tab-dryer" data-tab="dryer" aria-selected="true" tabindex="0">1. Solar Crop &amp; Seed Dryer</button>
-        <button type="button" role="tab" id="tab-nursery" data-tab="nursery" aria-selected="false" tabindex="-1">2. Tree Nursery Mist (VPD)</button>
-        <button type="button" role="tab" id="tab-thermal" data-tab="thermal" aria-selected="false" tabindex="-1">3. Compost ASP &amp; Biochar Kiln</button>
+        <button type="button" role="tab" id="tab-dryer" data-tab="dryer" aria-selected="true" tabindex="0">1. Solar Dryer</button>
+        <button type="button" role="tab" id="tab-nursery" data-tab="nursery" aria-selected="false" tabindex="-1">2. Tree Nursery Mist</button>
+        <button type="button" role="tab" id="tab-thermal" data-tab="thermal" aria-selected="false" tabindex="-1">3. Compost &amp; Biochar</button>
+        <button type="button" role="tab" id="tab-soilflux" data-tab="soilflux" aria-selected="false" tabindex="-1">4. Open FluxBox CO₂</button>
+        <button type="button" role="tab" id="tab-silvopasture" data-tab="silvopasture" aria-selected="false" tabindex="-1">5. Silvopasture</button>
+        <button type="button" role="tab" id="tab-ipm" data-tab="ipm" aria-selected="false" tabindex="-1">6. Pheromone IPM</button>
       </div>
 
       <!-- Panel 1: Solar Crop & Seed Dehydrator -->
       <div role="tabpanel" aria-labelledby="tab-dryer" data-panel="dryer">
         <div class="panel-inner lab-grid">
           <article class="card">
-            <h2>Module 1 Controls — Solar Dryer</h2>
+            <h2>Module 1 — Solar Crop &amp; Seed Dryer</h2>
             <div class="control-group">
               <label for="dryer-crop">Crop Safety Preset</label>
               <select id="dryer-crop">
@@ -70,160 +74,162 @@
                 <option value="fruit">Orchard Fruit / Mango / Tomato (≤ 55 °C)</option>
               </select>
             </div>
-            <div class="control-group">
-              <label for="dryer-temp"><span>Daytime Ambient Temp</span><span id="dryer-temp-val">29 °C</span></label>
-              <input id="dryer-temp" type="range" min="18" max="40" step="1" value="29" />
-            </div>
-            <div class="control-group">
-              <label for="dryer-rh"><span>Daytime Ambient Humidity</span><span id="dryer-rh-val">58%</span></label>
-              <input id="dryer-rh" type="range" min="25" max="85" step="1" value="58" />
-            </div>
-            <div class="control-group">
-              <label for="dryer-sun"><span>Peak Sun Hours / Day</span><span id="dryer-sun-val">6 h</span></label>
-              <input id="dryer-sun" type="range" min="2.5" max="8" step="0.5" value="6" />
-            </div>
-            <div class="control-group">
-              <label for="dryer-mass"><span>Stone / Brick Heat Bed</span><span id="dryer-mass-val">45 kg</span></label>
-              <input id="dryer-mass" type="range" min="10" max="120" step="5" value="45" />
-            </div>
-            <div class="control-group">
-              <label for="dryer-batch"><span>Fresh Harvest Batch</span><span id="dryer-batch-val">14 kg</span></label>
-              <input id="dryer-batch" type="range" min="5" max="40" step="1" value="14" />
-            </div>
+            <div class="control-group"><label for="dryer-temp"><span>Daytime Ambient Temp</span><span id="dryer-temp-val">29 °C</span></label><input id="dryer-temp" type="range" min="18" max="40" step="1" value="29" /></div>
+            <div class="control-group"><label for="dryer-rh"><span>Daytime Ambient Humidity</span><span id="dryer-rh-val">58%</span></label><input id="dryer-rh" type="range" min="25" max="85" step="1" value="58" /></div>
+            <div class="control-group"><label for="dryer-sun"><span>Peak Sun Hours / Day</span><span id="dryer-sun-val">6 h</span></label><input id="dryer-sun" type="range" min="2.5" max="8" step="0.5" value="6" /></div>
+            <div class="control-group"><label for="dryer-mass"><span>Stone / Brick Heat Bed</span><span id="dryer-mass-val">45 kg</span></label><input id="dryer-mass" type="range" min="10" max="120" step="5" value="45" /></div>
+            <div class="control-group"><label for="dryer-batch"><span>Fresh Harvest Batch</span><span id="dryer-batch-val">14 kg</span></label><input id="dryer-batch" type="range" min="5" max="40" step="1" value="14" /></div>
           </article>
-
-          <article class="card">
-            <h2>Live Dryer Cutaway &amp; 48-Hour Moisture Curve</h2>
-            <div id="dryer-visual"></div>
-            <div id="dryer-kpis" class="kpi-grid"></div>
-          </article>
+          <article class="card"><h2>Live Dryer Cutaway &amp; 48-Hour Curve</h2><div id="dryer-visual"></div><div id="dryer-kpis" class="kpi-grid"></div></article>
         </div>
       </div>
 
-      <!-- Panel 2: Agroforestry Tree Nursery Mist (VPD) -->
+      <!-- Panel 2: Tree Nursery Mist -->
       <div role="tabpanel" aria-labelledby="tab-nursery" data-panel="nursery" hidden="until-found">
         <div class="panel-inner lab-grid">
           <article class="card">
-            <h2>Module 2 Controls — Tree Nursery Mist</h2>
+            <h2>Module 2 — Tree Nursery VPD Mist</h2>
             <div class="control-group">
-              <label for="nursery-stage">Tree Propagation Stage</label>
+              <label for="nursery-stage">Propagation Stage</label>
               <select id="nursery-stage">
                 <option value="rooting" selected>Stage 1: Rooting Cuttings (0.55 kPa VPD)</option>
                 <option value="growth">Stage 2: Shade-House Growth (0.85 kPa VPD)</option>
-                <option value="hardening">Stage 3: 14-Day Outplanting Hardening (1.20 kPa)</option>
+                <option value="hardening">Stage 3: 14-Day Hardening (1.20 kPa VPD)</option>
               </select>
             </div>
-            <div class="control-group">
-              <label for="nursery-temp"><span>Outside Peak High Temp</span><span id="nursery-temp-val">31 °C</span></label>
-              <input id="nursery-temp" type="range" min="18" max="44" step="1" value="31" />
-            </div>
-            <div class="control-group">
-              <label for="nursery-rh"><span>Outside Daytime Humidity</span><span id="nursery-rh-val">56%</span></label>
-              <input id="nursery-rh" type="range" min="20" max="90" step="1" value="56" />
-            </div>
-            <div class="control-group">
-              <label for="nursery-shade"><span>Shade Cloth Density</span><span id="nursery-shade-val">50%</span></label>
-              <input id="nursery-shade" type="range" min="20" max="80" step="5" value="50" />
-            </div>
-            <div class="control-group">
-              <label for="nursery-area"><span>Nursery Bench Area</span><span id="nursery-area-val">6 m²</span></label>
-              <input id="nursery-area" type="range" min="2" max="24" step="1" value="6" />
-            </div>
-            <div class="control-group">
-              <label for="nursery-pulse"><span>Mist Pulse Duration</span><span id="nursery-pulse-val">10 s</span></label>
-              <input id="nursery-pulse" type="range" min="5" max="25" step="1" value="10" />
-            </div>
+            <div class="control-group"><label for="nursery-temp"><span>Outside Peak High Temp</span><span id="nursery-temp-val">31 °C</span></label><input id="nursery-temp" type="range" min="18" max="44" step="1" value="31" /></div>
+            <div class="control-group"><label for="nursery-rh"><span>Outside Daytime Humidity</span><span id="nursery-rh-val">56%</span></label><input id="nursery-rh" type="range" min="20" max="90" step="1" value="56" /></div>
+            <div class="control-group"><label for="nursery-shade"><span>Shade Cloth Density</span><span id="nursery-shade-val">50%</span></label><input id="nursery-shade" type="range" min="20" max="80" step="5" value="50" /></div>
+            <div class="control-group"><label for="nursery-area"><span>Nursery Bench Area</span><span id="nursery-area-val">6 m²</span></label><input id="nursery-area" type="range" min="2" max="24" step="1" value="6" /></div>
+            <div class="control-group"><label for="nursery-pulse"><span>Mist Pulse Duration</span><span id="nursery-pulse-val">10 s</span></label><input id="nursery-pulse" type="range" min="5" max="25" step="1" value="10" /></div>
           </article>
-
-          <article class="card">
-            <h2>Live Shade-House Mist Cutaway &amp; 24-Hour VPD</h2>
-            <div id="nursery-visual"></div>
-            <div id="nursery-kpis" class="kpi-grid"></div>
-          </article>
+          <article class="card"><h2>Live Shade-House Mist &amp; 24-Hour VPD</h2><div id="nursery-visual"></div><div id="nursery-kpis" class="kpi-grid"></div></article>
         </div>
       </div>
 
-      <!-- Panel 3: Compost ASP & Kon-Tiki Biochar Kiln -->
+      <!-- Panel 3: Compost & Biochar -->
       <div role="tabpanel" aria-labelledby="tab-thermal" data-panel="thermal" hidden="until-found">
         <div class="panel-inner lab-grid">
           <article class="card">
-            <h2>Module 3 Controls — Soil Carbon &amp; Fertility</h2>
+            <h2>Module 3 — Compost ASP &amp; Biochar Kiln</h2>
             <div class="submode-row">
               <button type="button" id="btn-sub-compost" class="submode-btn" aria-pressed="true">3A. Compost ASP</button>
               <button type="button" id="btn-sub-biochar" class="submode-btn" aria-pressed="false">3B. Biochar Kiln</button>
             </div>
-
             <div id="compost-controls">
-              <div class="control-group">
-                <label for="compost-cn"><span>Carbon : Nitrogen Ratio (Ideal 28:1)</span><span id="compost-cn-val">28:1</span></label>
-                <input id="compost-cn" type="range" min="15" max="45" step="1" value="28" />
-              </div>
-              <div class="control-group">
-                <label for="compost-mass"><span>Organic Pile Mass</span><span id="compost-mass-val">600 kg</span></label>
-                <input id="compost-mass" type="range" min="150" max="2000" step="50" value="600" />
-              </div>
-              <div class="control-group">
-                <label for="compost-moist"><span>Pile Moisture (Ideal 55%)</span><span id="compost-moist-val">55%</span></label>
-                <input id="compost-moist" type="range" min="30" max="75" step="1" value="55" />
-              </div>
-              <div class="control-group">
-                <label for="compost-duty"><span>Solar Blower Aeration Duty</span><span id="compost-duty-val">25%</span></label>
-                <input id="compost-duty" type="range" min="5" max="80" step="5" value="25" />
-              </div>
+              <div class="control-group"><label for="compost-cn"><span>C:N Ratio (Ideal 28:1)</span><span id="compost-cn-val">28:1</span></label><input id="compost-cn" type="range" min="15" max="45" step="1" value="28" /></div>
+              <div class="control-group"><label for="compost-mass"><span>Organic Pile Mass</span><span id="compost-mass-val">600 kg</span></label><input id="compost-mass" type="range" min="150" max="2000" step="50" value="600" /></div>
+              <div class="control-group"><label for="compost-moist"><span>Pile Moisture (Ideal 55%)</span><span id="compost-moist-val">55%</span></label><input id="compost-moist" type="range" min="30" max="75" step="1" value="55" /></div>
+              <div class="control-group"><label for="compost-duty"><span>Solar Blower Duty</span><span id="compost-duty-val">25%</span></label><input id="compost-duty" type="range" min="5" max="80" step="5" value="25" /></div>
             </div>
-
             <div id="biochar-controls" hidden>
-              <div class="control-group">
-                <label for="biochar-wood"><span>Dry Woody Prunings Batch</span><span id="biochar-wood-val">90 kg</span></label>
-                <input id="biochar-wood" type="range" min="20" max="250" step="10" value="90" />
-              </div>
-              <div class="control-group">
-                <label for="biochar-moist"><span>Wood Moisture (Target &lt; 18%)</span><span id="biochar-moist-val">14%</span></label>
-                <input id="biochar-moist" type="range" min="8" max="40" step="1" value="14" />
-              </div>
-              <div class="control-group">
-                <label for="biochar-wind"><span>Ambient Wind Speed</span><span id="biochar-wind-val">8 km/h</span></label>
-                <input id="biochar-wind" type="range" min="0" max="30" step="1" value="8" />
-              </div>
+              <div class="control-group"><label for="biochar-wood"><span>Dry Woody Prunings</span><span id="biochar-wood-val">90 kg</span></label><input id="biochar-wood" type="range" min="20" max="250" step="10" value="90" /></div>
+              <div class="control-group"><label for="biochar-moist"><span>Wood Moisture (&lt; 18%)</span><span id="biochar-moist-val">14%</span></label><input id="biochar-moist" type="range" min="8" max="40" step="1" value="14" /></div>
+              <div class="control-group"><label for="biochar-wind"><span>Ambient Wind Speed</span><span id="biochar-wind-val">8 km/h</span></label><input id="biochar-wind" type="range" min="0" max="30" step="1" value="8" /></div>
             </div>
           </article>
+          <article class="card"><h2>Live Thermal Cutaway &amp; Safety Curve</h2><div id="thermal-visual"></div><div id="thermal-kpis" class="kpi-grid"></div></article>
+        </div>
+      </div>
 
+      <!-- Panel 4: Open FluxBox Soil CO2 & Infiltration -->
+      <div role="tabpanel" aria-labelledby="tab-soilflux" data-panel="soilflux" hidden="until-found">
+        <div class="panel-inner lab-grid">
           <article class="card">
-            <h2>Live Soil-Thermal Cutaway &amp; Safety Curve</h2>
-            <div id="thermal-visual"></div>
-            <div id="thermal-kpis" class="kpi-grid"></div>
+            <h2>Module 4 — Open FluxBox Soil CO₂ Lab</h2>
+            <div class="control-group">
+              <label for="flux-practice">Field Management Benchmark</label>
+              <select id="flux-practice">
+                <option value="food_forest" selected>Food Forest / Deep Mulch Agroforestry</option>
+                <option value="notill_cover">No-Till + Diverse Cover Crops</option>
+                <option value="compacted_till">Bare Compacted Conventional Tillage</option>
+              </select>
+            </div>
+            <div class="control-group"><label for="flux-temp"><span>Soil / Chamber Temp</span><span id="flux-temp-val">23 °C</span></label><input id="flux-temp" type="range" min="8" max="38" step="1" value="23" /></div>
+            <div class="control-group"><label for="flux-moist"><span>Soil Moisture</span><span id="flux-moist-val">55%</span></label><input id="flux-moist" type="range" min="15" max="85" step="1" value="55" /></div>
+            <div class="control-group"><label for="flux-som"><span>Soil Organic Matter (SOM)</span><span id="flux-som-val">5.4%</span></label><input id="flux-som" type="range" min="1" max="10" step="0.2" value="5.4" /></div>
+            <div class="control-group"><label for="flux-infil"><span>25 mm Infiltration Time</span><span id="flux-infil-val">720 s</span></label><input id="flux-infil" type="range" min="180" max="5400" step="60" value="720" /></div>
           </article>
+          <article class="card"><h2>Live FluxBox Cutaway &amp; 120s NDIR Slope</h2><div id="flux-visual"></div><div id="flux-kpis" class="kpi-grid"></div></article>
+        </div>
+      </div>
+
+      <!-- Panel 5: Silvopasture Fence & Trough Guardian -->
+      <div role="tabpanel" aria-labelledby="tab-silvopasture" data-panel="silvopasture" hidden="until-found">
+        <div class="panel-inner lab-grid">
+          <article class="card">
+            <h2>Module 5 — Silvopasture Guardian</h2>
+            <div class="control-group"><label for="silvo-paddocks"><span>Rotational Sub-Paddocks</span><span id="silvo-paddocks-val">8</span></label><input id="silvo-paddocks" type="range" min="2" max="12" step="1" value="8" /></div>
+            <div class="control-group"><label for="silvo-days"><span>Days Grazed / Paddock</span><span id="silvo-days-val">5 d</span></label><input id="silvo-days" type="range" min="1" max="10" step="1" value="5" /></div>
+            <div class="control-group"><label for="silvo-kv"><span>Certified Fence Voltage Proxy</span><span id="silvo-kv-val">6.4 kV</span></label><input id="silvo-kv" type="range" min="0.5" max="9.0" step="0.1" value="6.4" /></div>
+            <div class="control-group"><label for="silvo-trough"><span>Water Trough Level</span><span id="silvo-trough-val">78%</span></label><input id="silvo-trough" type="range" min="5" max="100" step="1" value="78" /></div>
+            <div class="control-group"><label for="silvo-trees"><span>Young Agroforestry Saplings</span><span id="silvo-trees-val">240</span></label><input id="silvo-trees" type="range" min="20" max="1000" step="20" value="240" /></div>
+          </article>
+          <article class="card"><h2>Live Silvopasture &amp; Paddock Recovery</h2><div id="silvo-visual"></div><div id="silvo-kpis" class="kpi-grid"></div></article>
+        </div>
+      </div>
+
+      <!-- Panel 6: Zero-Pesticide Pheromone IPM Trap -->
+      <div role="tabpanel" aria-labelledby="tab-ipm" data-panel="ipm" hidden="until-found">
+        <div class="panel-inner lab-grid">
+          <article class="card">
+            <h2>Module 6 — Zero-Pesticide IPM Trap</h2>
+            <div class="control-group">
+              <label for="ipm-pest">Target Pest Pheromone Lure</label>
+              <select id="ipm-pest">
+                <option value="fall_armyworm" selected>Fall Armyworm (Maize / Sorghum)</option>
+                <option value="fruit_fly">Mediterranean / Oriental Fruit Fly</option>
+                <option value="codling_moth">Codling Moth (Orchard Agroforestry)</option>
+                <option value="tuta_absoluta">Tomato Leafminer (Tuta absoluta)</option>
+              </select>
+            </div>
+            <div class="control-group"><label for="ipm-temp"><span>Avg Daily Field Temp</span><span id="ipm-temp-val">24 °C</span></label><input id="ipm-temp" type="range" min="12" max="36" step="1" value="24" /></div>
+            <div class="control-group"><label for="ipm-catch"><span>Daily Sticky-Card Catch</span><span id="ipm-catch-val">3 /day</span></label><input id="ipm-catch" type="range" min="0" max="15" step="1" value="3" /></div>
+            <div class="control-group"><label for="ipm-days"><span>Days Since Biofix</span><span id="ipm-days-val">12 d</span></label><input id="ipm-days" type="range" min="1" max="30" step="1" value="12" /></div>
+            <p id="ipm-advice" style="font-size:0.86rem;background:#f0fdf4;border:1px solid #bbf7d0;padding:0.65rem;border-radius:8px;color:#14532d;margin:0;"></p>
+          </article>
+          <article class="card"><h2>Live Delta Trap &amp; Bio-Control Threshold</h2><div id="ipm-visual"></div><div id="ipm-kpis" class="kpi-grid"></div></article>
         </div>
       </div>
     </section>
 
     <section class="poster-grid" aria-label="Printable beginner assembly posters">
       <article class="card poster-card">
-        <img src="./images/agro-3-modules-overview.jpg" alt="Overview poster showing one 50W solar panel and $5 ESP32/Pico 2 brain powering three agroecology modules: Solar Dryer, Tree Nursery Mist, and Compost/Biochar." />
-        <h3>Poster 1: All 3 Modules on One \$5 Brain</h3>
-        <p>Print on A4/Letter paper for farm workshops, cooperatives, and community seed libraries.</p>
+        <img src="./images/agro-3-modules-overview.jpg" alt="Modules 1-3 overview poster showing Solar Dryer, Tree Nursery Mist, and Compost/Biochar on one $5 brain." />
+        <h3>Poster 1: Modules 1–3 Overview</h3>
+        <p>Solar Crop Dryer, Agroforestry Tree Nursery Mist, and Compost ASP / Kon-Tiki Biochar on one 12 V solar brain.</p>
       </article>
       <article class="card poster-card">
-        <img src="./images/agro-step-by-step-guide.jpg" alt="4-panel step-by-step wiring safety poster showing 10A red fuse, 1N5408 flyback diode with silver stripe to +12V, bottom cable glands with drip loops, and safety checks." />
-        <h3>Poster 2: Polarity-Verified 12 V Safety Setup</h3>
-        <p>Every panel highlights mistake-proof wiring: 10 A fuse on RED (+), silver diode stripe to +12 V, and bottom drip loops.</p>
+        <img src="./images/agro-step-by-step-guide.jpg" alt="Modules 1-3 polarity-verified 12V safety setup poster." />
+        <h3>Poster 2: Modules 1–3 Safe 12 V Setup</h3>
+        <p>10 A red-wire fuse, 5.0 V buck check, 1N5408 diode silver stripe to +12 V, and bottom drip loops.</p>
+      </article>
+      <article class="card poster-card">
+        <img src="./images/agro-modules-4-5-6-overview.jpg" alt="Modules 4-6 overview poster showing Open FluxBox Soil CO2, Silvopasture Guardian, and Zero-Pesticide IPM Trap." />
+        <h3>Poster 3: Modules 4–6 Overview</h3>
+        <p>Open FluxBox Soil CO₂ &amp; Infiltration, Silvopasture Fence &amp; Trough Guardian, and Zero-Pesticide IPM Trap.</p>
+      </article>
+      <article class="card poster-card">
+        <img src="./images/agro-modules-4-5-6-safety-steps.jpg" alt="Modules 4-6 field setup and calibration safety poster." />
+        <h3>Poster 4: Modules 4–6 Safe Field Setup</h3>
+        <p>420 ppm NDIR fresh-air zero, non-contact insulated fence clip only, dry ultrasonic trough probe, and pollinator-safe IPM.</p>
       </article>
     </section>
 
     <article class="card telemetry-box">
-      <h2>Live <code>$AEM,1</code> &amp; <code>sdg-impact-v1</code> Open Telemetry Preview</h2>
+      <h2>Live <code>$AEM,1</code> &amp; <code>sdg-impact-v1</code> Open Telemetry (All 6 Modules)</h2>
       <pre id="telemetry-json" class="code-preview"></pre>
       <div class="action-row">
         <button type="button" id="btn-copy-json" class="btn-primary">Copy sdg-impact-v1 JSON</button>
-        <a class="btn-secondary" href="https://github.com/yamesAI/open-agroecology-modules/blob/main/START-HERE.md">Read Beginner Start Guide</a>
-        <a class="btn-secondary" href="https://github.com/yamesAI/open-agroecology-modules/blob/main/BOM.csv">Download 15-Column BOM.csv</a>
+        <a class="btn-secondary" href="https://github.com/yamesAI/open-agroecology-modules/blob/main/START-HERE.md">Beginner Start Guide</a>
+        <a class="btn-secondary" href="https://github.com/yamesAI/open-agroecology-modules/blob/main/BOM.csv">Download 21-Item BOM.csv</a>
       </div>
       <p id="copy-status" aria-live="polite" style="font-size:0.85rem;color:#15803d;margin:0.5rem 0 0;"></p>
     </article>
   </main>
 
   <footer class="site-footer">
-    OpenSourceAlternativeEnergy · MIT Licensed · *All yield, drying, and CO₂e estimates are modeled educational projections (<code>verified: false</code>).
+    OpenSourceAlternativeEnergy · MIT Licensed · *All yield, soil-flux, and CO₂e estimates are modeled educational projections (<code>verified: false</code>).
   </footer>
 
   <script type="module" src="/src/main.ts"></script>

@@ -1,57 +1,45 @@
-# Step-by-Step Modular Build Guide (`BUILD-GUIDE.md`)
+# Step-by-Step Modular Build Guide (`BUILD-GUIDE.md` — Modules 1–6)
 
-Build the **Shared Core Box** once (30 minutes), then plug in **Module 1 (Dryer)**, **Module 2 (Nursery Mist)**, or **Module 3 (Compost / Biochar)** — or swap between them anytime with the 3-way mode switch!
-
----
-
-## Stage 0 — Shared Core Box (Required for All 3 Modules) 🟢
-
-**Tools:** Phillips screwdriver, wire stripper, multimeter.  
-**Parts:** IP65 enclosure, ESP32 or Pico 2, 12 V→5 V buck converter, 2× 12 V MOSFET switch boards, 0.96" OLED, 10 A inline fuse.
-
-1. **Drill cable glands on the BOTTOM edge only:** Install 6× PG9/PG11 waterproof cable glands along the bottom wall of the IP65 box so rainwater can never drip inside.
-2. **Mount and verify 5 V power FIRST:** Wire the `12 V→5 V` buck input to the solar charge controller's `LOAD` terminals (with a **10 A inline blade fuse** on the red battery `+` wire). Check the buck output with a multimeter — confirm **`5.0 V ± 0.1 V`** *before* connecting the \$5 brain!
-3. **Wire the 2 MOSFET power channels:** Connect `CH1` (`GPIO 25` on ESP32 / `GP14` on Pico 2) and `CH2` (`GPIO 26` / `GP15`) to the two MOSFET boards, and place a `1N5408` flyback diode across each output (`silver stripe` on `+12 V`).
-4. **Stop-and-Check Tug Test:** Gently tug every screw-terminal wire. Take a phone photo and run the **Safety Photo Check** in [START-HERE.md](START-HERE.md) before attaching the battery!
+Build the **Shared Core Box (Stage 0)** once (30 minutes), then plug in any of the **6 modules** your farm needs — or swap modes anytime with the DIP switch or USB serial commands `M0`–`M6`!
 
 ---
 
-## Module 1 — Solar Crop, Coffee, Cacao & Seed Dehydrator 🟢
-
-**Tools:** Saw, drill, staple gun, screwdriver.  
-**Parts:** Untreated wood cabinet, UV greenhouse film, black absorber sheet + dark stones/bricks, stainless trays, 2× `SHT40` waterproof probes, 2× 12 V fans, 1× `MG996R` servo damper.
-
-1. **Build the two-zone collector + drying box:** Place a black-painted absorber tray lined with 4–6 cm of dark river stones or clay bricks underneath the clear UV glazing (facing south in Northern Hemisphere, north in Southern Hemisphere, tilted at your latitude angle).
-2. **Mount intake & exhaust sensors:** Clip `SHT40 #1` (shaded from direct sun) at the cool outside air intake and `SHT40 #2` inside the top exhaust chimney above the food-grade stainless trays.
-3. **Install exhaust fans & night-dew damper:** Bolt the two 12 V fans onto the exhaust vent (`MOSFET CH1`) and hinge a lightweight plywood flap connected to the `MG996R` servo (`GPIO 27` / `GP16`) over the intake.
-4. **Stop-and-Check Dry Test:** Flip the mode switch to **1 (DRYER)** and breathe gently on `SHT40 #1` (simulating humid night dew). Confirm the servo flap **closes** and the OLED shows `DEW LOCK`.
+## Stage 0 — Shared Core Box (Required for All 6 Modules) 🟢
+1. **Bottom Cable Glands Only:** Drill 6× PG9/PG11 glands along the bottom wall of the IP65 box with U-shaped drip loops.
+2. **10 A Fuse on RED (+) & Verify `5.0 V` First:** Wire `12 V Battery (+) → 10 A Inline Blade Fuse (<15 cm) → Solar Controller → 12 V→5 V Buck`. Verify `5.0 V ± 0.1 V` with a multimeter *before* attaching the \$5 brain.
+3. **MOSFET Flyback Diodes:** Wire `1N5408` diodes across any 12 V motor/solenoid/siren (**silver stripe directly on `+12 V` red wire**).
 
 ---
 
-## Module 2 — Agroforestry & Syntropic Tree Nursery Mist Controller 🟢
+## Module 1 — Solar Crop, Coffee, Cacao & Seed Dehydrator (`M0`) 🟢
+1. Build an untreated-wood slanted-glazing cabinet with a 4–6 cm black stone/brick heat-storage bed and food-grade stainless trays.
+2. Mount `SHT40 #1` (shaded outside intake), `SHT40 #2` (top exhaust), two 12 V exhaust fans (`CH1`), and the `MG996R` night-dew flap (`GPIO 27`/`GP16`).
+3. **Check:** Breathe on intake `SHT40 #1` → confirm servo closes (`DEW LOCK`).
 
-**Tools:** Scissors/hose cutter, wrench, Teflon plumber's tape.  
-**Parts:** 12 V diaphragm pump, 120-mesh inline strainer, 12 V NC solenoid valve, 0.2 mm brass mist nozzles, `SHT40` canopy probe, `BH1750` lux sensor, leaf-wetness pad.
+## Module 2 — Agroforestry Tree Nursery VPD Mist Controller (`M1`) 🟢
+1. Plumb `Clean Tank → 120-Mesh Strainer → 12 V Diaphragm Pump (CH1) → 12 V NC Solenoid (CH2) → 0.2 mm Brass Mist Nozzles`.
+2. Mount `SHT40` in our 3D-printed radiation shield (`cad/agro_mounts.scad`) plus `BH1750` lux + leaf-wetness pad at sapling height.
+3. **Check:** Verify fine fog plume with zero dripping fittings and confirm dry-tank float stops pump immediately.
 
-1. **Plumb the clean-water mist line:** Connect `Clean Rainwater Tank → 120-Mesh Strainer → 12 V Diaphragm Pump → 12 V NC Solenoid Valve → Overhead Mist Line with 0.2 mm Brass Nozzles`.
-2. **Place canopy sensors at leaf height:** Hang the `SHT40` inside our 3D-printed radiation shield (`cad/agro_mounts.scad`) and mount the `BH1750` + artificial leaf-wetness pad right beside the young tree cuttings (so it catches the same mist and sun!).
-3. **Wire pump & NC solenoid together on `CH1` / `CH2`:** Pump on `CH1`, NC solenoid on `CH2` (both with `1N5408` flyback diodes; solenoid opens 0.5 s before pump starts to avoid pressure hammer).
-4. **Stop-and-Check 5-Second Mist Test:** Flip the mode switch to **2 (NURSERY)** and confirm a clean, fog-like mist plume with zero dripping connectors.
+## Module 3 — Compost ASP Blower (`M2`) & Kon-Tiki Biochar Kiln (`M3`) 🟡 / 🔴
+1. **Compost ASP:** Drill two rows of `6 mm` holes facing **down** along `1.5–2 m` of `50 mm` PVC under 15 cm woodchips; attach 12 V marine bilge blower (`CH1`); insert 1 m stainless `DS18B20` core probe (verify `0 °C` in ice water first).
+2. **Biochar Kiln (OUTDOORS ≥ 10 m CLEAR ONLY):** Clamp stainless-braided K-type thermocouple (`MAX6675`) on the **outer steel cone wall**, keeping electronics `≥ 1.5 m` away. Verify temp rises when warmed; quench thoroughly from bottom up until `< 60 °C`.
 
 ---
 
-## Module 3 — Compost (ASP / Johnson-Su) & Biochar Kiln Controller 🟡
+## Module 4 — Open FluxBox Soil CO₂ & Infiltration Lab (`M4`) 🟢
+1. **Cut & Seal PVC Collar:** Cut a `15 cm` length of `200 mm (8 in)` PVC pipe; bevel the bottom edge slightly so it presses `3 cm` into soil cleanly without disturbing roots (leaving `12 cm` headspace = `3.77 L`).
+2. **Mount NDIR CO₂ + Mixing Fan in Lid:** Glue closed-cell EPDM foam tape around the lid rim; mount `SCD41` (or `MH-Z19B`), `BME280`, and a gentle 5 V 40 mm fan (`CH1` at 30% PWM — mixes air without blowing soil!).
+3. **3-Minute Fresh-Air Zero:** Hold the lid open outdoors until CO₂ stabilizes around `~420 ppm`, then place lid on collar for a **120-second linear-slope run** (`µmol/m²/s`).
+4. **Pair Single-Ring Infiltration:** Press a `150 mm` metal/PVC ring `5 cm` into adjacent soil, pour `25 mm` of water (`~442 mL`), and time until surface shine disappears (`mm/hr`).
 
-**Tools:** Drill with 6 mm bit, hose clamps, metal clamp (for kiln).  
-**Parts:** 1 m stainless `DS18B20` core probe, 12 V inline duct blower + 50 mm PVC pipe, K-type thermocouple + `MAX6675` amplifier.
+## Module 5 — Silvopasture Fence-Fault & Trough Guardian (`M5`) 🟡 / 🔴
+1. **Turn Certified Commercial Fence Energizer OFF First!** Never build a DIY shock generator.
+2. **Clip Non-Contact Pickup Sleeve:** Wrap insulated copper tape cleanly over the insulated lead-out wire (maintaining dielectric insulation) wired through a `10 MΩ` resistor + `3.3 V` TVS clamp + optocoupler into `GPIO 34`/`GP26`.
+3. **Mount Dry Trough Sensor & LoRa:** Clamp the IP67 `JSN-SR04T` ultrasonic probe dry above the livestock water trough rim; connect `SX1262`/`RFM95` LoRa + 12 V alert buzzer (`CH2`).
+4. **Stop-and-Check Short Test:** Turn commercial energizer back ON, verify `> 5 kV` proxy reading, then touch a grounded insulated test probe to the fence — confirm `FAULT_FENCE_SHORT` fires within 5 seconds!
 
-### Part 3A: Aerated Static Pile (ASP) Compost
-1. **Drill the aeration pipe:** Drill two rows of `6 mm` holes spaced `10 cm` apart along `1.5–2 m` of `50 mm` PVC pipe; cap the far end and lay it on the ground facing holes **downward** (prevents compost clogging) under a 15 cm bed of coarse woodchips.
-2. **Attach the 12 V solar blower:** Clamp the 12 V bilge/inline blower to the protruding pipe end (`MOSFET CH1`) with a rain hood over the intake.
-3. **Insert the 1 m stainless `DS18B20` probe:** Push it diagonally into the center of the pile. Before inserting, verify it reads `~0 °C` in ice water!
-4. **Watch the PFRP Pathogen-Kill Timer:** Flip the mode switch to **3 (COMPOST)**. The firmware pulses fresh air to hold **55–65 °C**, counts cumulative hours ≥ 55 °C, and forces full-speed cooling if core temperature exceeds `68 °C`.
-
-### Part 3B: Kon-Tiki Biochar Kiln Sensor (Outdoor Only!) 🔴
-1. **Clamp the K-type probe OUTSIDE the steel wall:** Keep the IP65 plastic electronics box at least **1.5 m away** on the ground; clamp only the stainless-sheathed K-type probe tip tightly against the outer steel wall (mid-height) of the Kon-Tiki cone.
-2. **Verify polarity before lighting:** Warm the tip briefly with a lighter or hot mug — temperature on the OLED MUST rise (if it falls, swap the two K-type wires on `MAX6675`).
-3. **Log pyrolysis & quench safely:** Feed dry woody brush only after the flame curtain forms (`450–650 °C` band). When finished, quench thoroughly from the bottom up until the readout drops below **60 °C** and zero steam remains.
+## Module 6 — Zero-Pesticide Solar Pheromone IPM Camera Trap (`M6`) 🟢
+1. **Fold Coroplast Delta Trap:** Score and fold a recycled corrugated polypropylene sheet into a `28 × 20 × 18 cm` triangle roof with removable bottom sticky-card tray (`cad/agro_mounts.scad` camera bracket snaps to roof ridge).
+2. **Mount ESP32-S3-CAM + Diffused LED Ring:** Aim lens downward (`16 cm` focus distance) onto the sticky card with 5 V diffused warm-white LED ring (`CH1`) so dawn & dusk photos have crisp uniform lighting (no harsh glare, no UV light that kills bees!).
+3. **Hang Target Lure:** Clip species-specific pheromone septum inside the roof, hang at crop-canopy height on the windward orchard edge, and inspect daily counts against your crop's biological action threshold.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Offline $AEM,1 CSV telemetry parser & sdg-impact-v1 exporter for Open Agroecology Modules."""
+"""Offline $AEM,1 CSV telemetry parser & sdg-impact-v1 exporter for all 6 Open Agroecology Modules (v1.1.0)."""
 
 from __future__ import annotations
 
@@ -63,11 +63,16 @@ def summarize_sdg_impact(frames: Iterable[AemFrame]) -> dict:
     max_biochar_kg = max((f.metric_b for f in items if f.mode == "BIOCHAR"), default=0.0)
     peak_vpd = max((f.metric_a for f in items if f.mode == "NURSERY"), default=0.0)
     dew_locks = sum(1 for f in items if f.mode == "DRYER" and (f.fault_mask & 8))
+    max_soil_flux = max((f.metric_a for f in items if f.mode == "SOIL_FLUX"), default=0.0)
+    max_infiltration = max((f.metric_b for f in items if f.mode == "SOIL_FLUX"), default=0.0)
+    fence_alerts = sum(1 for f in items if f.mode == "SILVOPASTURE" and (f.fault_mask & 32))
+    ipm_threshold_hits = sum(1 for f in items if f.mode == "IPM_TRAP" and (f.fault_mask & 64))
     fault_frames = sum(1 for f in items if f.fault_mask != 0)
 
     return {
         "schema": "sdg-impact-v1",
         "kit": "open-agroecology-modules",
+        "version": "1.1.0",
         "verified": False,
         "frames_parsed": len(items),
         "modes_observed": modes,
@@ -79,6 +84,10 @@ def summarize_sdg_impact(frames: Iterable[AemFrame]) -> dict:
             "compost_pfrp_72h_met": max_pfrp_hours >= 72.0,
             "biochar_modeled_char_kg": round(max_biochar_kg, 2),
             "biochar_modeled_co2e_kg": round(max_biochar_kg * 1.98, 2),
+            "soil_flux_max_umol_m2_s": round(max_soil_flux, 2),
+            "soil_infiltration_max_mm_hr": round(max_infiltration, 1),
+            "silvopasture_fence_short_alerts": fence_alerts,
+            "ipm_bio_threshold_alerts": ipm_threshold_hits,
         },
         "disclaimer": "Modeled telemetry summary only (verified: false). Not a certified carbon credit or food-safety audit.",
     }
@@ -90,14 +99,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, help="Optional JSON output file")
     args = parser.parse_args(argv)
 
-    frames = []
-    for line in args.input.read_text(encoding="utf-8").splitlines():
-        parsed = parse_aem_line(line)
-        if parsed is not None:
-            frames.append(parsed)
-
-    report = summarize_sdg_impact(frames)
-    text = json.dumps(report, indent=2)
+    frames = [p for line in args.input.read_text(encoding="utf-8").splitlines() if (p := parse_aem_line(line)) is not None]
+    text = json.dumps(summarize_sdg_impact(frames), indent=2)
     if args.out:
         args.out.write_text(text + "\n", encoding="utf-8")
     else:
