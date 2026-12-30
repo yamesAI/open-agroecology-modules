@@ -17,16 +17,35 @@ Built directly from our 2026 Demand-vs-Supply audit targeting the **biggest unme
 
 ---
 
-## Quick Links
+## Start Here & Quick Links
 
-- **Live 6-Module Interactive Simulator Lab:** `https://open-agroecology-modules.yamesai.workers.dev/`
-- **Beginner Quick-Start (Zero Jargon):** [START-HERE.md](START-HERE.md)
-- **Printable `EN / ES / FR` Shopkeeper Cards (All 6 Modules):** [SHOPPING-GUIDE.md](SHOPPING-GUIDE.md)
-- **Mandatory Safety Rules:** [SAFETY.md](SAFETY.md)
-- **Step-by-Step Build & Wiring Guides:** [BUILD-GUIDE.md](BUILD-GUIDE.md) · [docs/WIRING.md](docs/WIRING.md)
-- **Telemetry (`$AEM,1`) & Honest UN SDG Methodology:** [docs/TELEMETRY.md](docs/TELEMETRY.md) · [docs/SDG-IMPACT.md](docs/SDG-IMPACT.md)
-- **15-Column Circularity BOM (`21 items`):** [BOM.csv](BOM.csv)
-- **Unified Ecosystem Hub (1-Click WebSerial Flasher):** `https://open-alternative-energy.yamesai.workers.dev/#flasher`
+1. **New to electronics or hardware?** Start with **[START-HERE.md](START-HERE.md)** (zero-jargon guide for all 6 modules, household tools, 10-minute first win, and phone photo safety check).
+2. **Read mandatory safety rules first:** [SAFETY.md](SAFETY.md) ([Español](SAFETY.es.md) · [Français](SAFETY.fr.md))
+3. **Where to buy parts locally:** **[SHOPPING-GUIDE.md](SHOPPING-GUIDE.md)** (printable **EN / ES / FR "Show This to the Shopkeeper"** cards grouped by store + 21-item salvage checklist) or technical [BOM.csv](BOM.csv).
+4. **Step-by-step build & wiring guides:** [BUILD-GUIDE.md](BUILD-GUIDE.md) ([Español](BUILD-GUIDE.es.md) · [Français](BUILD-GUIDE.fr.md)) · [docs/WIRING.md](docs/WIRING.md)
+5. **Running a farm cooperative or 2-day local build workshop?** See **[docs/COOP-WORKSHOP.md](docs/COOP-WORKSHOP.md)** (shared 6-module hub model, maintenance schedule, and workshop outline).
+6. **Live 6-Module Interactive Simulator Lab:** `https://open-agroecology-modules.yamesai.workers.dev/`
+7. **Unified Ecosystem Hub (1-Click WebSerial Flasher):** `https://open-alternative-energy.yamesai.workers.dev/#flasher`
+
+---
+
+## Repository Map
+
+| Path | What It Is |
+| :--- | :--- |
+| [START-HERE.md](START-HERE.md) | **Complete beginner's guide** (zero jargon, visual tools list, 10-min first win, iFixit steps, photo safety check, troubleshooting) |
+| [SHOPPING-GUIDE.md](SHOPPING-GUIDE.md) | Printable **EN / ES / FR "Show This to the Shopkeeper"** store cards + 21-item BOM & salvage checklist |
+| [SAFETY.md](SAFETY.md) | Mandatory 12 V solar, food-hygiene, biochar CO, HV fence isolation & pollinator rules ([ES](SAFETY.es.md) · [FR](SAFETY.fr.md)) |
+| [BUILD-GUIDE.md](BUILD-GUIDE.md) | Step-by-step build guide for Stage 0 + Modules 1–6 ([ES](BUILD-GUIDE.es.md) · [FR](BUILD-GUIDE.fr.md)) |
+| [BOM.csv](BOM.csv) | 15-column country-adaptable circularity bill of materials (`21 items`) |
+| [docs/COOP-WORKSHOP.md](docs/COOP-WORKSHOP.md) | Cooperative & micro-enterprise 6-module hub model, preventive maintenance schedule & 2-day workshop outline |
+| [docs/WIRING.md](docs/WIRING.md) | Pinouts and wiring diagrams for ESP32 and Raspberry Pi Pico 2 across all 6 modules |
+| [docs/TELEMETRY.md](docs/TELEMETRY.md) | Open `$AEM,1` CSV telemetry protocol (`M0`–`M6`) and fault bitmask |
+| [docs/SDG-IMPACT.md](docs/SDG-IMPACT.md) | Honest UN SDG mapping (`sdg-impact-v1`, `"verified": false`) |
+| [firmware/](firmware/) | ESP32 / Pico 2 firmware (PlatformIO, C++11) + 10 native Unity unit tests |
+| [dashboard/](dashboard/) | Python `$AEM,1` logger & `sdg-impact-v1` exporter ([`agro_logger.py`](dashboard/agro_logger.py)) + pytest suite |
+| [cad/](cad/) | Parametric OpenSCAD mounts (`agro_mounts.scad`) for PETG/ASA printing |
+| [sim/](sim/) | Browser 6-module physics simulator + Node physics tests |
 
 ---
 
